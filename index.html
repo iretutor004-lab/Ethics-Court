@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Ethics Court — ศาลจริยธรรมไซเบอร์ เกมสวมบทบาทตัดสินใจเชิงจริยธรรมและกฎหมายในสายงาน Cybersecurity">
+    <title>Ethics Court | ศาลจริยธรรมไซเบอร์</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Kanit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Particles -->
+    <canvas id="bg-canvas"></canvas>
+
+    <div id="app">
+        <!-- ================= WELCOME SCREEN ================= -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-container">
+                <div class="logo-container">
+                    <div class="shield-wrapper">
+                        <div class="shield-icon">⚖️</div>
+                        <div class="shield-ring"></div>
+                        <div class="shield-ring ring-2"></div>
+                    </div>
+                    <h1 class="game-title glitch-text" data-text="ETHICS COURT">ETHICS COURT</h1>
+                    <p class="subtitle-thai">ศาลจริยธรรมไซเบอร์</p>
+                </div>
+                <div class="welcome-divider"></div>
+                <p class="subtitle">สวมบทบาทเป็นผู้เชี่ยวชาญด้านจริยธรรมไซเบอร์<br>ตัดสินใจในสถานการณ์ที่ก้ำกึ่งระหว่างถูกกฎหมายและผิดจริยธรรม<br>ทุกทางเลือกมีผลลัพธ์ตามกฎหมายและวิชาชีพ</p>
+
+                <div class="welcome-badges">
+                    <div class="badge"><span class="badge-icon">⚖️</span><span>Roleplay</span></div>
+                    <div class="badge"><span class="badge-icon">📜</span><span>5 Cases</span></div>
+                    <div class="badge"><span class="badge-icon">🔒</span><span>Cyber Ethics</span></div>
+                </div>
+
+                <div class="how-to-play">
+                    <h3>📖 วิธีการเล่น</h3>
+                    <div class="rule-grid">
+                        <div class="rule-item">
+                            <div class="rule-icon cyan-glow">📋</div>
+                            <div>
+                                <strong>อ่านสถานการณ์</strong>
+                                <p>แต่ละ Case จะนำเสนอสถานการณ์จำลองด้านจริยธรรมและกฎหมายไซเบอร์ที่เกิดขึ้นจริงได้</p>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <div class="rule-icon gold-glow">⚖️</div>
+                            <div>
+                                <strong>เลือกทางออก</strong>
+                                <p>ตัดสินใจเลือกแนวทางปฏิบัติจากตัวเลือก 3 ทาง แต่ละทางมีผลลัพธ์ทางกฎหมายและจริยธรรมต่างกัน</p>
+                            </div>
+                        </div>
+                        <div class="rule-item">
+                            <div class="rule-icon green-glow">📊</div>
+                            <div>
+                                <strong>รับผลตัดสิน</strong>
+                                <p>ดูผลลัพธ์ทางกฎหมาย ผลกระทบทางวิชาชีพ และคะแนนจริยธรรมจากทางเลือกของคุณ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-start" class="cyber-btn primary pulse-btn">
+                    <span>⚖️ เริ่มพิจารณาคดี</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= GAME SCREEN ================= -->
+        <div id="game-screen" class="screen">
+            <!-- HUD -->
+            <header id="game-hud">
+                <div class="hud-group">
+                    <div class="hud-stat">
+                        <span class="hud-label">📋 CASE</span>
+                        <span class="hud-value" id="hud-case">1/5</span>
+                    </div>
+                </div>
+                <div class="hud-group center-group">
+                    <div class="hud-stat">
+                        <span class="hud-label">⚖️ ETHICS</span>
+                        <span class="hud-value ethics-value" id="hud-ethics">0</span>
+                    </div>
+                    <div class="hud-stat">
+                        <span class="hud-label">⭐ SCORE</span>
+                        <span class="hud-value score-value" id="hud-score">0</span>
+                    </div>
+                </div>
+                <div class="hud-group">
+                    <div class="hud-stat timer-stat">
+                        <span class="hud-label">⏱️ TIME</span>
+                        <span class="hud-value timer-value" id="hud-timer">90</span>
+                    </div>
+                    <button id="btn-exit-game" class="hud-exit-btn" title="ออกจากเกม">✕</button>
+                </div>
+            </header>
+
+            <!-- Timer Bar -->
+            <div class="timer-bar-wrapper">
+                <div class="timer-bar" id="timer-bar"></div>
+            </div>
+
+            <!-- Game Content -->
+            <main id="game-content">
+                <!-- Case Header -->
+                <div class="case-header">
+                    <div class="case-tag" id="case-tag">CASE 1</div>
+                    <h2 class="case-title" id="case-title">คดีที่ 1</h2>
+                </div>
+
+                <!-- Scenario Card -->
+                <div class="scenario-card">
+                    <div class="scenario-card-header">
+                        <span class="scenario-role-badge" id="scenario-role">👤 บทบาท: Pentester</span>
+                    </div>
+                    <div class="scenario-body">
+                        <p class="scenario-situation" id="scenario-situation">สถานการณ์...</p>
+                    </div>
+                    <div class="scenario-context">
+                        <div class="context-item" id="context-law">
+                            <span class="context-icon">📜</span>
+                            <span class="context-text">กฎหมายที่เกี่ยวข้อง</span>
+                        </div>
+                        <div class="context-item" id="context-career">
+                            <span class="context-icon">💼</span>
+                            <span class="context-text">อาชีพที่เกี่ยวข้อง</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Choices -->
+                <div class="choices-section">
+                    <h3 class="choices-title">🔍 คุณจะตัดสินใจอย่างไร?</h3>
+                    <div class="choices-container" id="choices-container">
+                        <!-- Choices injected by JS -->
+                    </div>
+                </div>
+            </main>
+
+            <!-- Verdict Overlay -->
+            <div id="verdict-overlay" class="verdict-overlay hidden">
+                <div class="verdict-card" id="verdict-card">
+                    <div class="verdict-icon" id="verdict-icon">⚖️</div>
+                    <h3 id="verdict-title">คำตัดสิน</h3>
+                    <div class="verdict-choice-label" id="verdict-choice-label">คุณเลือก:</div>
+
+                    <div class="verdict-results">
+                        <!-- Legal Impact -->
+                        <div class="verdict-section legal-section">
+                            <div class="verdict-section-header">
+                                <span class="section-icon">📜</span>
+                                <span class="section-title">ผลทางกฎหมาย (Legal Impact)</span>
+                            </div>
+                            <p class="verdict-text" id="verdict-legal"></p>
+                        </div>
+                        <!-- Professional Impact -->
+                        <div class="verdict-section career-section">
+                            <div class="verdict-section-header">
+                                <span class="section-icon">💼</span>
+                                <span class="section-title">ผลกระทบทางวิชาชีพ (Professional Impact)</span>
+                            </div>
+                            <p class="verdict-text" id="verdict-career"></p>
+                        </div>
+                        <!-- Ethics Score -->
+                        <div class="verdict-section ethics-section">
+                            <div class="verdict-section-header">
+                                <span class="section-icon">⚖️</span>
+                                <span class="section-title">คะแนนจริยธรรม</span>
+                            </div>
+                            <div class="ethics-score-bar">
+                                <div class="ethics-score-fill" id="ethics-score-fill"></div>
+                            </div>
+                            <p class="ethics-score-text" id="ethics-score-text">+0 คะแนน</p>
+                        </div>
+                    </div>
+
+                    <button id="btn-next" class="cyber-btn primary">
+                        <span id="btn-next-text">➡️ คดีถัดไป</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= RESULT SCREEN ================= -->
+        <div id="result-screen" class="screen">
+            <div class="result-container">
+                <div class="result-icon-wrapper">
+                    <div class="result-big-icon" id="result-icon">⚖️</div>
+                </div>
+                <h2 id="result-title" class="result-title">COURT ADJOURNED!</h2>
+                <p id="result-subtitle" class="result-subtitle">การพิจารณาคดีเสร็จสิ้น</p>
+
+                <div class="result-stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-value" id="final-score">0</span>
+                        <span class="stat-label">คะแนนรวม</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">⚖️</span>
+                        <span class="stat-value" id="final-ethics">0</span>
+                        <span class="stat-label">คะแนนจริยธรรม</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">✅</span>
+                        <span class="stat-value" id="final-best">0</span>
+                        <span class="stat-label">เลือกทางเลือกดีที่สุด</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-icon">🎯</span>
+                        <span class="stat-value" id="final-accuracy">0%</span>
+                        <span class="stat-label">อัตราจริยธรรม</span>
+                    </div>
+                </div>
+
+                <!-- Grade Box -->
+                <div class="grade-box" id="grade-box">
+                    <div class="grade-label">CYBER ETHICS RATING</div>
+                    <div class="grade-letter" id="grade-letter">S</div>
+                    <div class="grade-desc" id="grade-desc">Ethical Expert</div>
+                </div>
+
+                <!-- Knowledge Summary -->
+                <div class="knowledge-box">
+                    <h3>💡 สิ่งที่ได้เรียนรู้จาก Ethics Court</h3>
+                    <div class="knowledge-items">
+                        <div class="knowledge-item">
+                            <span class="k-icon">📜</span>
+                            <div>
+                                <strong>พ.ร.บ. คอมพิวเตอร์ พ.ศ. 2550</strong>
+                                <p>กฎหมายหลักของไทยที่ครอบคลุมความผิดเกี่ยวกับคอมพิวเตอร์ ทั้งการเข้าถึงโดยมิชอบ การดักรับข้อมูล และการเผยแพร่ข้อมูลเท็จ</p>
+                            </div>
+                        </div>
+                        <div class="knowledge-item">
+                            <span class="k-icon">🛡️</span>
+                            <div>
+                                <strong>Responsible Disclosure</strong>
+                                <p>การเปิดเผยช่องโหว่อย่างรับผิดชอบ โดยแจ้งผู้ดูแลระบบก่อน ให้เวลาแก้ไข แล้วจึงเผยแพร่สาธารณะ เป็นมาตรฐานจริยธรรมของผู้เชี่ยวชาญด้านความปลอดภัย</p>
+                            </div>
+                        </div>
+                        <div class="knowledge-item">
+                            <span class="k-icon">⚖️</span>
+                            <div>
+                                <strong>จริยธรรมวิชาชีพ (Professional Ethics)</strong>
+                                <p>ผู้เชี่ยวชาญด้าน Cybersecurity ต้องปฏิบัติตาม Code of Ethics เช่น (ISC)² Code of Ethics, EC-Council Code of Ethics ที่เน้นการปกป้องสาธารณะ และความซื่อสัตย์</p>
+                            </div>
+                        </div>
+                        <div class="knowledge-item">
+                            <span class="k-icon">💼</span>
+                            <div>
+                                <strong>อาชีพในสาย Cybersecurity</strong>
+                                <p>สายงานมีหลากหลาย เช่น Penetration Tester, SOC Analyst, Digital Forensics, CISO ทุกตำแหน่งต้องมีจริยธรรมและปฏิบัติตามกฎหมาย</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="btn-restart" class="cyber-btn primary">
+                        <span>🔄 เล่นอีกครั้ง</span>
+                    </button>
+                    <button id="btn-home" class="cyber-btn secondary">
+                        <span>🏠 กลับหน้าหลัก</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
